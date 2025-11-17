@@ -1,0 +1,338 @@
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+}
+
+.content-section {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards */
+.card {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border: none;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+/* Stat Cards */
+.card.bg-primary,
+.card.bg-success,
+.card.bg-info,
+.card.bg-warning {
+    transition: transform 0.2s;
+}
+
+.card.bg-primary:hover,
+.card.bg-success:hover,
+.card.bg-info:hover,
+.card.bg-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Table Styles */
+.table-hover tbody tr {
+    transition: background-color 0.2s;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Badge Styles */
+.badge {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+}
+
+/* Button Styles */
+.btn {
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Blockchain Block Styles */
+.blockchain-block {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.blockchain-block::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -30px;
+    width: 30px;
+    height: 2px;
+    background: #667eea;
+}
+
+.blockchain-block:first-child::before {
+    display: none;
+}
+
+.genesis-block {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.attendance-block {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.block-hash {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    word-break: break-all;
+    background: rgba(255,255,255,0.2);
+    padding: 5px;
+    border-radius: 5px;
+    margin-top: 5px;
+}
+
+/* Department/Class/Student List Styles */
+.entity-card {
+    border-left: 4px solid #667eea;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+}
+
+.entity-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transform: translateX(5px);
+}
+
+.entity-card.department {
+    border-left-color: #007bff;
+}
+
+.entity-card.class {
+    border-left-color: #28a745;
+}
+
+.entity-card.student {
+    border-left-color: #17a2b8;
+}
+
+/* Validation Status */
+.validation-success {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.validation-error {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+/* Attendance Table */
+.attendance-table {
+    font-size: 0.9rem;
+}
+
+.attendance-status {
+    font-weight: 600;
+}
+
+.status-present {
+    color: #28a745;
+}
+
+.status-absent {
+    color: #dc3545;
+}
+
+.status-leave {
+    color: #ffc107;
+}
+
+/* Activity Log */
+.log-entry {
+    padding: 10px;
+    border-left: 3px solid #6c757d;
+    margin-bottom: 10px;
+    background: white;
+    border-radius: 3px;
+}
+
+.log-entry.system {
+    border-left-color: #6c757d;
+}
+
+.log-entry.department {
+    border-left-color: #007bff;
+}
+
+.log-entry.class {
+    border-left-color: #28a745;
+}
+
+.log-entry.student {
+    border-left-color: #17a2b8;
+}
+
+.log-entry.attendance {
+    border-left-color: #ffc107;
+}
+
+.log-entry.validation {
+    border-left-color: #dc3545;
+}
+
+.log-timestamp {
+    font-size: 0.75rem;
+    color: #6c757d;
+}
+
+/* Loading Spinner */
+.spinner-container {
+    text-align: center;
+    padding: 50px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .blockchain-block::before {
+        display: none;
+    }
+    
+    .card {
+        margin-bottom: 15px;
+    }
+}
+
+/* 3D Visualization Container */
+#blockchain-3d-container {
+    position: relative;
+    cursor: grab;
+}
+
+#blockchain-3d-container:active {
+    cursor: grabbing;
+}
+
+/* Blockchain Explorer Tree */
+.blockchain-tree {
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.tree-node {
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tree-node:hover {
+    background: #e9ecef;
+}
+
+.tree-node.department {
+    background: #e7f3ff;
+    border-left: 4px solid #007bff;
+}
+
+.tree-node.class {
+    background: #e8f5e9;
+    border-left: 4px solid #28a745;
+    margin-left: 20px;
+}
+
+.tree-node.student {
+    background: #e0f7fa;
+    border-left: 4px solid #17a2b8;
+    margin-left: 40px;
+}
+
+.tree-node .hash {
+    font-size: 0.75rem;
+    color: #6c757d;
+    word-break: break-all;
+}
+
+.tree-node .status {
+    float: right;
+    font-size: 0.85rem;
+}
+
+/* Student Ledger Modal */
+.ledger-block {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.ledger-block::after {
+    content: '↓';
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    color: #6c757d;
+}
+
+.ledger-block:last-child::after {
+    display: none;
+}
+
+.ledger-block.genesis {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.ledger-block.attendance {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+}
+
+.ledger-block .block-index {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.ledger-block .block-info {
+    font-size: 0.85rem;
+}
+
+.ledger-block .block-hash-display {
+    font-family: monospace;
+    font-size: 0.7rem;
+    word-break: break-all;
+    background: rgba(0,0,0,0.1);
+    padding: 5px;
+    border-radius: 3px;
+    margin-top: 5px;
+}
